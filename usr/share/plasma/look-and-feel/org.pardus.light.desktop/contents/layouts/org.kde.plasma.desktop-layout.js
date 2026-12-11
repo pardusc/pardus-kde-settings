@@ -10,7 +10,7 @@ for (var i = 0; i < widgets.length; i++) {
         w.type === "org.kde.plasma.simplemenu") {
 
         w.currentConfigGroup = ["General"];
-        w.writeConfig("icon", "emblem-pardus-symbolic");
+        w.writeConfig("icon", "pardus25-logo-dark-small");
     }
 
     if (w.type === "org.kde.plasma.taskmanager" ||
