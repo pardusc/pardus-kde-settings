@@ -6,10 +6,17 @@ install:
 	mkdir -pv $(DESTDIR)
 	cp -a etc usr $(DESTDIR)/.
 
-	# Wallpaper bundle: pardus-backgrounds'daki klasörü symlink yap
-	mkdir -pv $(DESTDIR)/usr/share/wallpapers/Pardus/contents
-	ln -sf /usr/share/backgrounds \
-	       $(DESTDIR)/usr/share/wallpapers/Pardus/contents/images
+	# Wallpaper paketi: varsayılan açık/koyu duvar kağıtları
+	mkdir -pv $(DESTDIR)/usr/share/wallpapers/Pardus/contents/images \
+	          $(DESTDIR)/usr/share/wallpapers/Pardus/contents/images_dark
+	ln -sf /usr/share/backgrounds/pardus25-0_default-light.svg \
+	       $(DESTDIR)/usr/share/wallpapers/Pardus/contents/images/3840x2160.svg
+	ln -sf /usr/share/backgrounds/pardus25-0_default-dark.svg \
+	       $(DESTDIR)/usr/share/wallpapers/Pardus/contents/images_dark/3840x2160.svg
+
+	# KDE duvar kağıdı menüsünde tüm Pardus arka planlarını listele
+	ln -sfn /usr/share/backgrounds \
+	        $(DESTDIR)/usr/share/wallpapers/Pardus-Backgrounds
 
 	# Splash logosu: desktop-base'in sağladığı logoya symlink
 	mkdir -pv $(DESTDIR)/usr/share/plasma/look-and-feel/org.pardus.light.desktop/contents/splash/images

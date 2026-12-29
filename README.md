@@ -16,6 +16,9 @@ gbp buildpackage --git-ignore-new -us -uc && fakeroot debian/rules clean
     - [x] Pardus Splash
 - [x] Pardus Arkaplanları (`/usr/share/wallpapers/Pardus`)
 
-## Arkplan Resimleri
+## Arkaplan Resimleri
 
-`pardus-backgrounds` paketi arkaplan resimlerini `/usr/share/backgrounds/`'a koyuyor ama KDE `/usr/share/wallpapers/`'a bakıyor. Bu yüzden `Makefile`'da symlinklemesini sağladım.
+`pardus-backgrounds` paketi arkaplan resimlerini `/usr/share/backgrounds/`'a koyuyor ama KDE `/usr/share/wallpapers/`'a bakıyor.
+
+- `/usr/share/wallpapers/Pardus`: Varsayılan açık/koyu duvar kağıtlarını `Wallpaper/Images` KPackage formatında (`contents/images` ve `contents/images_dark`) içerir. Görsel adları Plasma'nın çözünürlük seçimi için `<genişlik>x<yükseklik>` biçimindedir.
+- `/usr/share/wallpapers/Pardus-Backgrounds`: `/usr/share/backgrounds/` klasörüne symlink'tir; tüm Pardus arka planlarının KDE duvar kağıdı menüsünde tek tek görünmesini sağlar.
